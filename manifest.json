@@ -1,17 +1,13 @@
 {
-  "apiVersion": 2,
+  "apiVersion": 3,
   "id": "backtick.todos",
   "name": "Enhanced Todos",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "author": "DDDASHXD",
   "description": "Insert tasks and flag priority lines with !todo. Open the task list to check off tasks in the active Markdown note.",
   "license": "UNLICENSED",
   "repository": "https://github.com/DDDASHXD/backtick-plugin-todos",
   "view": "Open task list",
-  "permissions": [
-    "editor.read",
-    "editor.write"
-  ],
   "commands": [
     {
       "name": "Insert enhanced task",
@@ -32,5 +28,6 @@
     "scope": "note",
     "icon": "tasks",
     "title": "Tasks"
-  }
+  },
+  "scopes": ["personal"]
 }

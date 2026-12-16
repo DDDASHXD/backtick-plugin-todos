@@ -1,3 +1,4 @@
+import { mount } from "@backticknotes/plugin-sdk"
 import { createRoot } from "react-dom/client"
 import { useEffect, useState } from "react"
 import { app } from "@backticknotes/plugin-sdk"
@@ -16,9 +17,7 @@ const Tasks = () => {
   }, [])
   const toggle = async (pos: number) => {
     if (base.slice(pos, pos + 5) === "!todo")
-      await app.editor.edit(base, [
-        { from: pos, to: pos + 5, insert: "- [x]" },
-      ])
+      await app.editor.edit(base, [{ from: pos, to: pos + 5, insert: "- [x]" }])
     else
       await app.editor.edit(base, [
         {
@@ -29,17 +28,14 @@ const Tasks = () => {
       ])
     await refresh()
   }
-  const tasks = [
-    ...base.matchAll(/^(- \[(?:\{.*?\})?([ x])\]|!todo) (.+)$/gm),
-  ]
+  const tasks = [...base.matchAll(/^(- \[(?:\{.*?\})?([ x])\]|!todo) (.+)$/gm)]
   return (
     <div style={{ display: "grid", gap: 8, padding: 16 }}>
       <h2>Tasks · {tasks.length}</h2>
       {error ? <p role="alert">{error}</p> : null}
       {tasks.map((task) => {
         const pos = (task.index ?? 0) + (task[2] ? task[1].length - 2 : 0)
-        const label =
-          (task[2] === "x" ? "✓ " : task[2] ? "○ " : "! ") + task[3]
+        const label = (task[2] === "x" ? "✓ " : task[2] ? "○ " : "! ") + task[3]
         return (
           <Button
             key={pos}
@@ -67,4 +63,8 @@ const Tasks = () => {
   )
 }
 
-createRoot(document.getElementById("root")!).render(<Tasks />)
+mount((element) => {
+  const root = createRoot(element)
+  root.render(<Tasks />)
+  return root
+})
